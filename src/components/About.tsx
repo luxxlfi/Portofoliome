@@ -88,24 +88,29 @@ export default function About() {
         {/* Content */}
         <div className="about-content max-w-xl">
           <p className="text-lg leading-relaxed text-neutral-300 mb-8">
-            I am a Fullstack Developer focused on building modern, scalable, and
-            interactive web applications. I enjoy turning ideas into digital
-            products through clean code and thoughtful user experiences.
+            Full Stack Developer with experience building end-to-end web,
+            mobile, and interactive applications using React, Next.js, React
+            Native, Node.js, Express.js, and PostgreSQL. Experienced in
+            designing scalable RESTful APIs, implementing JWT authentication,
+            real-time communication with WebSocket, and managing relational
+            databases using Prisma ORM.
           </p>
 
           <p className="text-lg leading-relaxed text-neutral-400">
-            Experienced with modern technologies such as React, TypeScript,
-            Next.js, Node.js, and database systems. Passionate about creating
-            responsive interfaces and efficient backend solutions.
+            Beyond web development, has led community-based game development
+            projects, coordinating cross-functional teams while contributing to
+            gameplay programming using Lua. Passionate about building
+            maintainable software, learning new technologies, and delivering
+            products from concept to deployment.
           </p>
 
           {/* Stats */}
           <div className="about-stats mt-10 grid grid-cols-2 gap-6">
             <div>
-              <h3 className="text-3xl font-bold">3+</h3>
+              <h3 className="text-3xl font-bold">99+</h3>
 
               <p className="text-sm uppercase tracking-widest text-neutral-500">
-                Projects Built
+                Technologies Used
               </p>
             </div>
 

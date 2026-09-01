@@ -10,18 +10,25 @@ const Experience = () => {
 
   const experiences = [
     {
-      year: "2025 — SEKARANG",
+      year: "Jun 2026 - Present",
       role: "FULLSTACK DEVELOPER",
       company: "Personal Projects & Development",
       description:
-        "Membangun aplikasi web fullstack menggunakan teknologi modern seperti React, Next.js, TypeScript, Node.js, dan database. Fokus pada pengembangan sistem yang scalable dan user experience yang baik.",
+        "As a Full Stack Developer, I develop and maintain full-stack web applications using React 19, Next.js, Node.js, and PostgreSQL, including designing scalable RESTful APIs with Express.js and Prisma ORM following MVC architecture, integrating third-party services such as Midtrans Payment Gateway and cloud deployment platforms, building responsive user interfaces with the modern React ecosystem and Tailwind CSS, and deploying and maintaining production-ready applications using Vercel; I also independently built and deployed a company profile landing page for Pisut Jaya Mandiri as a solo project, developing the full frontend using React.js and Vite, styling with Tailwind CSS, and implementing scroll and interactive animations using GSAP and React Bits, complete with a contact section and SEO optimization to improve search visibility.",
     },
     {
-      year: "2026 — 2026",
-      role: "WEB DEVELOPER BOOTCAMP",
-      company: "Fullstack Development Program",
+      year: "Depok, May 2026 - Jun 2026",
+      role: "WEB DEVELOPER Intern",
+      company: "PT. DumbWays Indonesia",
       description:
-        "Mempelajari pengembangan aplikasi web end-to-end mulai dari frontend, backend, database, API, authentication, hingga deployment.",
+        "I developed Orbit, a full-stack social media application featuring a responsive web platform and a companion mobile application, where I designed and built the RESTful backend API using Express.js, TypeScript, and Prisma ORM, integrating WebSockets for real-time functionality and PostgreSQL for secure database storage, and implemented core features including user authentication (JWT), dynamic profile management, post creation (threads) with image uploads, likes, comments/replies, and a self-referential follow/unfollow system; on the frontend, I built the web platform using React 19, TypeScript, Tailwind CSS v4, and Redux Toolkit for clean global state management, and developed the companion mobile application using React Native and Expo, utilizing NativeWind for styling, React Navigation for screen transitions, and secure local storage for JWT tokens.",
+    },
+     {
+      year: "2025 - 2026",
+      role: "Project Lead & Gameplay Programmer",
+      company: "Our Left",
+      description:
+        "As Project Lead and Gameplay Programmer, I led community development teams of up to 9 members across multiple multiplayer game projects, from concept and planning through release, coordinating programmers, builders, and designers; I scripted core gameplay systems using Lua, including progression, exploration, and equipment mechanics, as well as hunger, thirst, stamina, health, inventory, and in-game economy systems, while collaborating closely with builders and designers to implement and iterate on gameplay features, and taught team members Lua scripting fundamentals to support their contributions. Both games were published on Roblox as public multiplayer titles under a community group. (Stack: Lua, Blender)",
     },
   ];
 
