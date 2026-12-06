@@ -23,7 +23,7 @@ export const projects: Project[] = [
     description:
       "Jcop adalah platform berbasis AI (Artificial Intelligence) yang dirancang khusus untuk membantu pencari kerja mengoptimalkan CV dan Resume mereka agar ATS-Friendly (Applicant Tracking System) dan dilirik oleh recruiter.",
     github: "https://github.com/luxxlfi/Jcop",
-    demo: "#",
+    demo: "https://jcop.lxfi.my.id/",
   },
 
   {
