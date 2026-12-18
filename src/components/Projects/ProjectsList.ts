@@ -17,11 +17,14 @@ export interface Project {
   stack: string[];
   github: string;
   demo: string;
+  /** Tampil di carousel beranda. Sisanya hanya di halaman All Projects. */
+  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
     title: "Token Merah Putih",
+    featured: true,
     category: "Token Project Website / 2026 - Present",
     image: TmpWeb,
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
@@ -33,6 +36,7 @@ export const projects: Project[] = [
 
   {
     title: "TMP Wallet iOS",
+    featured: true,
     category: "Blockchain Wallet PWA / 2026 - Present",
     image: TmpWalletIos,
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "viem", "Web Crypto API", "PWA"],
@@ -44,6 +48,7 @@ export const projects: Project[] = [
 
   {
     title: "TMP User Wallet",
+    featured: true,
     category: "Wallet UI Prototype / 2026 - Present",
     image: TmpUserWallet,
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Zustand"],
@@ -55,6 +60,7 @@ export const projects: Project[] = [
 
   {
     title: "Jcop",
+    featured: true,
     category: "Ai integration Website / 2026",
     image: Jcop,
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase", "OpenRouter API", "PostgreSQL"],
@@ -66,6 +72,7 @@ export const projects: Project[] = [
 
   {
     title: "ORBIT",
+    featured: true,
     category: "Circle Web / 2026",
     image: Circle,
     stack: ["React 19", "TypeScript", "Tailwind CSS", "Redux Toolkit", "Orbit API"],
@@ -77,6 +84,7 @@ export const projects: Project[] = [
 
   {
     title: "MY ORBIT",
+    featured: true,
     category: "Analisis Mobile App / 2026",
     image: CircleMobileApp,
     stack: ["React Native", "Expo", "NativeWind", "TypeScript", "Expo Secure Store"],
@@ -88,6 +96,7 @@ export const projects: Project[] = [
 
   {
     title: "Orbit API (Backend)",
+    featured: true,
     category: "Backend REST API / 2026",
     image: ApiCircle,
     stack: ["Express.js", "TypeScript", "Prisma ORM", "PostgreSQL", "JWT", "WebSocket"],
@@ -99,6 +108,7 @@ export const projects: Project[] = [
 
   {
     title: "PT Pisutjaya Mandiri",
+    featured: true,
     category: "Company Profile / 2026",
     image: PisutjayaPt,
     stack: ["React.js", "Vite", "Tailwind CSS", "GSAP", "React Bits"],
@@ -110,6 +120,7 @@ export const projects: Project[] = [
 
   {
     title: "Sky Island",
+    featured: true,
     category: "Fantasy Adventure Exploration Game / 2025",
     image: Sky,
     stack: ["Lua", "Blender", "Roblox Studio"],
@@ -121,6 +132,7 @@ export const projects: Project[] = [
 
   {
     title: "Mountain Doang",
+    featured: true,
     category: "Adventure Exploration Game / 2025",
     image: doang,
     stack: ["Lua", "Blender", "Roblox Studio"],
@@ -130,3 +142,7 @@ export const projects: Project[] = [
     demo: "https://www.roblox.com/games/118807785568786/GUNUNG-DOANG",
   },
 ];
+
+export const featuredProjects: Project[] = projects.filter(
+  (p) => p.featured,
+);

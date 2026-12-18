@@ -7,13 +7,13 @@ export default function NavUse() {
       logo={logo}
       logoAlt="Luthfi"
       items={[
-        { label: "About", href: "#about" },
-        { label: "Skills", href: "#skills" },
-        { label: "Experience", href: "#experience" },
-        { label: "Projects", href: "#projects" },
-        { label: "Hire Me", href: "#contact" },
+        { label: "About", href: "/#about" },
+        { label: "Skills", href: "/#skills" },
+        { label: "Experience", href: "/#experience" },
+        { label: "Projects", href: "/#projects" },
+        { label: "Hire Me", href: "/#contact" },
       ]}
-      activeHref="#about"
+      activeHref="/#about"
       className="custom-nav rounded-full"
       ease="power2.easeOut"
       baseColor="rgba(17, 17, 17, 0.55)"

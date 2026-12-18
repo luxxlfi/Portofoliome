@@ -1,58 +1,31 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projects } from "./Projects/ProjectsList";
-import useEmblaCarousel from "embla-carousel-react";
-import { useEffect, useRef, useState } from "react";
-import { MoveLeft, MoveRight } from "lucide-react";
+import { ArrowUpRight, MoveLeft, MoveRight } from "lucide-react";
+import { featuredProjects } from "./Projects/ProjectsList";
+import ConcaveCarousel, {
+  type ConcaveCarouselHandle,
+} from "./Projects/ConcaveCarousel";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const isRealLink = (url: string) => !!url && url !== "#";
+
 export default function Projects() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
-
   const projectsRef = useRef<HTMLElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const carouselRef = useRef<ConcaveCarouselHandle>(null);
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: false,
-    align: "start",
-  });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const [isClamped, setIsClamped] = useState(false);
 
-  const scrollPrev = () => {
-    emblaApi?.scrollPrev();
-  };
+  const project = featuredProjects[activeIndex];
+  const total = featuredProjects.length;
 
-  const scrollNext = () => {
-    emblaApi?.scrollNext();
-  };
-
-  const projectGroups = [];
-
-  for (let i = 0; i < projects.length; i += 2) {
-    projectGroups.push(projects.slice(i, i + 2));
-  }
-
-  useEffect(() => {
-    if (!emblaApi) return;
-
-    const updateCarousel = () => {
-      setSelectedIndex(emblaApi.selectedScrollSnap());
-      setCanScrollPrev(emblaApi.canScrollPrev());
-      setCanScrollNext(emblaApi.canScrollNext());
-    };
-
-    updateCarousel();
-
-    emblaApi.on("select", updateCarousel);
-    emblaApi.on("reInit", updateCarousel);
-
-    return () => {
-      emblaApi.off("select", updateCarousel);
-      emblaApi.off("reInit", updateCarousel);
-    };
-  }, [emblaApi]);
-
+  // Masuk ke layar
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -61,74 +34,62 @@ export default function Projects() {
           start: "top 70%",
           toggleActions: "play none none reverse",
         },
-
-        defaults: {
-          ease: "power3.out",
-        },
+        defaults: { ease: "power3.out" },
       });
 
-      tl.from(".projects-label", {
-        y: 30,
-        opacity: 0,
-        duration: 0.6,
-      })
-
+      tl.from(".projects-label", { y: 30, opacity: 0, duration: 0.6 })
         .from(
           ".projects-title span",
-          {
-            y: 80,
-            opacity: 0,
-            stagger: 0.15,
-            duration: 0.8,
-          },
+          { y: 80, opacity: 0, stagger: 0.15, duration: 0.8 },
           "-=0.3",
         )
-
         .from(
-          ".project-card",
-          {
-            y: 100,
-            opacity: 0,
-            stagger: 0.25,
-            duration: 1,
-          },
+          ".projects-carousel",
+          { y: 60, opacity: 0, duration: 1 },
           "-=0.5",
         )
-
         .from(
-          ".project-image",
-          {
-            scale: 1.15,
-            opacity: 0,
-            duration: 1.2,
-            stagger: 0.2,
-          },
-          "-=0.8",
+          ".projects-details",
+          { y: 30, opacity: 0, duration: 0.6 },
+          "-=0.6",
         )
-
         .from(
-          ".project-info",
-          {
-            y: 30,
-            opacity: 0,
-            stagger: 0.2,
-            duration: 0.6,
-          },
-          "-=0.5",
+          ".projects-controls",
+          { y: 20, opacity: 0, duration: 0.5 },
+          "-=0.4",
         );
     }, projectsRef);
 
     return () => ctx.revert();
   }, []);
 
+  // Ganti project: crossfade detail dan tutup kembali deskripsi
+  useEffect(() => {
+    setExpanded(false);
+    if (!detailsRef.current) return;
+    gsap.fromTo(
+      detailsRef.current,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", overwrite: true },
+    );
+  }, [activeIndex]);
+
+  // Tampilkan tombol "Selengkapnya" hanya bila teksnya memang terpotong
+  useLayoutEffect(() => {
+    const el = descRef.current;
+    if (!el) return;
+    if (expanded) return;
+    setIsClamped(el.scrollHeight > el.clientHeight + 2);
+  }, [activeIndex, expanded]);
+
   return (
     <section
       ref={projectsRef}
       id="projects"
-      className="py-32 px-8 bg-[#1a1a1a] text-white"
+      className="py-32 px-8 bg-[#1a1a1a] text-white overflow-hidden"
     >
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 border-b border-white/10 pb-8">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end mb-16 border-b border-white/10 pb-8">
         <div>
           <span className="projects-label text-xs text-neutral-500 uppercase tracking-[0.3em] font-bold">
             // Projects
@@ -146,113 +107,136 @@ export default function Projects() {
         </p>
       </div>
 
-      {/* Projects */}
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex">
-          {projectGroups.map((group, pageIndex) => (
-            <div key={pageIndex} className="min-w-full">
-              {/* Grid lama kamu pindah ke sini */}
-              <div className="max-w-6xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                {group.map((project, index) => (
-                  <div
-                    key={project.title}
-                    className={`project-card group ${index === 1 ? "md:mt-24" : ""}`}
-                  >
-                    <div className="project-image relative aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-900 mb-8">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
-                      />
-                      <div
-                        className="
-                          absolute
-                          inset-x-0
-                          bottom-0
+      {/* Galeri melengkung */}
+      <div className="projects-carousel -mx-8 md:mx-0">
+        <ConcaveCarousel
+          ref={carouselRef}
+          items={featuredProjects.map((p) => ({ src: p.image, alt: p.title }))}
+          onIndexChange={setActiveIndex}
+          autoplaySpeed={0.1}
+          curvature={0.72}
+          dim={0.45}
+        />
+      </div>
 
-                          translate-y-0
-                          md:translate-y-full
-                           md:group-hover:translate-y-0
+      {/* Kontrol */}
+      <div className="projects-controls mt-8 flex items-center justify-center gap-8">
+        <button
+          type="button"
+          onClick={() => carouselRef.current?.prev()}
+          aria-label="Project sebelumnya"
+          className="text-neutral-500 hover:text-white transition-colors duration-300"
+        >
+          <MoveLeft size={20} strokeWidth={1.5} />
+        </button>
 
-                          transition-all
-                          duration-500
+        <span className="text-sm tracking-[0.3em] text-neutral-500 tabular-nums">
+          {String(activeIndex + 1).padStart(2, "0")} /{" "}
+          {String(total).padStart(2, "0")}
+        </span>
 
-                        bg-[#141414]/75
-                          backdrop-blur-lg
-                          p-6
-                          "
-                      >
-                        <p className="text-sm text-neutral-300 leading-relaxed">
-                          {project.description}
-                        </p>
+        <button
+          type="button"
+          onClick={() => carouselRef.current?.next()}
+          aria-label="Project berikutnya"
+          className="text-neutral-500 hover:text-white transition-colors duration-300"
+        >
+          <MoveRight size={20} strokeWidth={1.5} />
+        </button>
+      </div>
 
-                        <div className="flex gap-5 mt-6 text-xs uppercase tracking-[0.2em]">
-                          <a href={project.demo}>Show</a>
+      {/* Detail project aktif */}
+      <div
+        ref={detailsRef}
+        className="projects-details max-w-6xl mx-auto mt-14 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16"
+      >
+        <div>
+          <h3 className="text-3xl md:text-4xl font-bold uppercase tracking-tighter">
+            {project.title}
+          </h3>
 
-                          <a href={project.github}>GitHub</a>
+          <p className="mt-2 text-[10px] text-neutral-500 uppercase tracking-widest">
+            {project.category}
+          </p>
 
-                          <a href={project.demo}>Live Demo</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="project-info">
-                      <div className="flex justify-between items-start gap-4">
-                        <h3 className="text-3xl font-bold uppercase tracking-tighter">
-                          {project.title}
-                        </h3>
-                        <span className="text-[10px] text-neutral-500 uppercase tracking-widest mt-2 text-right">
-                          {project.category}
-                        </span>
-                      </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="border border-white/10 bg-white/5 px-3 py-1 text-[10px] uppercase tracking-wider text-neutral-300"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
 
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {project.stack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="border border-white/10 bg-white/5 px-3 py-1 text-[10px] uppercase tracking-wider text-neutral-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              </div>
-            </div>
-          ))}
+        <div>
+          <p
+            ref={descRef}
+            className={`text-sm md:text-base text-neutral-300 leading-relaxed ${
+              expanded ? "" : "line-clamp-4"
+            }`}
+          >
+            {project.description}
+          </p>
+
+          {(isClamped || expanded) && (
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              className="mt-3 text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 hover:text-white transition-colors"
+            >
+              {expanded ? "Tutup" : "Selengkapnya"}
+            </button>
+          )}
+
+          <div className="mt-6 flex flex-wrap gap-6 text-xs font-bold uppercase tracking-[0.2em]">
+            {isRealLink(project.github) && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1 text-neutral-300 hover:text-white transition-colors"
+              >
+                GitHub
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            )}
+
+            {isRealLink(project.demo) && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1 text-neutral-300 hover:text-white transition-colors"
+              >
+                Live Demo
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="mt-16 flex items-center justify-center gap-8">
-        {canScrollPrev ? (
-          <button
-            onClick={scrollPrev}
-            className="text-neutral-500 hover:text-white transition-all duration-300"
-          >
-            <MoveLeft size={20} strokeWidth={1.5} />
-          </button>
-        ) : (
-          <div className="w-5" />
-        )}
-
-        <span className="text-sm tracking-[0.3em] text-neutral-500">
-          {String(selectedIndex + 1).padStart(2, "0")} /{" "}
-          {String(projectGroups.length).padStart(2, "0")}
-        </span>
-
-        {canScrollNext ? (
-          <button
-            onClick={scrollNext}
-            className="text-neutral-500 hover:text-white transition-all duration-300"
-          >
-            <MoveRight size={20} strokeWidth={1.5} />
-          </button>
-        ) : (
-          <div className="w-5" />
-        )}
+      {/* Semua project */}
+      <div className="max-w-6xl mx-auto mt-20 flex justify-center md:justify-end">
+        <Link
+          to="/projects"
+          className="group inline-flex items-center gap-3 border border-white/15 px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-300 hover:bg-white hover:text-black transition-colors"
+        >
+          View All Projects
+          <ArrowUpRight
+            size={16}
+            className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </Link>
       </div>
     </section>
   );
