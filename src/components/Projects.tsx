@@ -196,13 +196,26 @@ export default function Projects() {
                         </div>
                       </div>
                     </div>
-                    <div className="project-info flex justify-between items-start">
-                      <h3 className="text-3xl font-bold uppercase tracking-tighter">
-                        {project.title}
-                      </h3>
-                      <span className="text-[10px] text-neutral-500 uppercase tracking-widest mt-2">
-                        {project.category}
-                      </span>
+                    <div className="project-info">
+                      <div className="flex justify-between items-start gap-4">
+                        <h3 className="text-3xl font-bold uppercase tracking-tighter">
+                          {project.title}
+                        </h3>
+                        <span className="text-[10px] text-neutral-500 uppercase tracking-widest mt-2 text-right">
+                          {project.category}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="border border-white/10 bg-white/5 px-3 py-1 text-[10px] uppercase tracking-wider text-neutral-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}

@@ -2,7 +2,74 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import LogoUse from "./LoopTech/LogoUse";
-import { DatabaseBackup, SwitchCamera } from "lucide-react";
+import { Blocks, DatabaseBackup, Smartphone, SwitchCamera } from "lucide-react";
+
+const skillGroups = [
+  {
+    title: "Frontend",
+    icon: <SwitchCamera />,
+    description:
+      "Creating modern, responsive, and interactive interfaces with clean architecture and smooth animations.",
+    skills: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Redux Toolkit",
+      "Zod",
+      "GSAP Animation",
+      "Three.js",
+    ],
+  },
+  {
+    title: "Backend",
+    icon: <DatabaseBackup />,
+    description:
+      "Building scalable REST APIs, authentication, real-time features, and relational database management.",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "RESTful API",
+      "JWT Authentication",
+      "WebSocket",
+      "Prisma ORM",
+      "PostgreSQL",
+      "MySQL",
+      "Supabase",
+      "MVC Architecture",
+    ],
+  },
+  {
+    title: "Mobile",
+    icon: <Smartphone />,
+    description:
+      "Developing cross-platform mobile apps and installable web apps for iOS and Android.",
+    skills: [
+      "React Native",
+      "Expo",
+      "NativeWind",
+      "React Navigation",
+      "Expo Secure Store",
+      "Progressive Web Apps (PWA)",
+    ],
+  },
+  {
+    title: "Blockchain & Web3",
+    icon: <Blocks />,
+    description:
+      "Integrating wallets and smart contracts on BNB Smart Chain with client-side key protection.",
+    skills: [
+      "BNB Smart Chain (BSC)",
+      "BEP-20",
+      "Smart Contract Interaction",
+      "viem",
+      "Wallet Integration",
+      "Token Transfer & Staking Flows",
+      "AES-GCM / Web Crypto API",
+    ],
+  },
+];
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -97,67 +164,32 @@ export default function Skills() {
           </div>
 
           <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Frontend */}
-            <div className="skill-card border-t border-white/10 pt-8">
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-2xl"><SwitchCamera/></span>
+            {skillGroups.map((group) => (
+              <div
+                key={group.title}
+                className="skill-card border-t border-white/10 pt-8"
+              >
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="text-2xl">{group.icon}</span>
 
-                <h3 className="text-xl font-bold uppercase tracking-widest">
-                  Frontend
-                </h3>
+                  <h3 className="text-xl font-bold uppercase tracking-widest">
+                    {group.title}
+                  </h3>
+                </div>
+
+                <p className="text-sm text-neutral-400 leading-relaxed mb-6">
+                  {group.description}
+                </p>
+
+                <ul className="text-[10px] font-bold uppercase tracking-widest text-neutral-300 flex flex-col gap-2">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="skill-item">
+                      • {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-                Creating modern, responsive, and interactive interfaces with
-                clean architecture and great user experience.
-              </p>
-
-              <ul className="text-[10px] font-bold uppercase tracking-widest text-neutral-300 flex flex-col gap-2">
-                {[
-                  "React.js",
-                  "Next.js",
-                  "TypeScript",
-                  "Tailwind CSS",
-                  "GSAP Animation",
-                  "Three.js",
-                ].map((skill) => (
-                  <li key={skill} className="skill-item">
-                    • {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Backend */}
-            <div className="skill-card border-t border-white/10 pt-8">
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-2xl"><DatabaseBackup/></span>
-
-                <h3 className="text-xl font-bold uppercase tracking-widest">
-                  Backend
-                </h3>
-              </div>
-
-              <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-                Building scalable backend systems, APIs, authentication, and
-                database management.
-              </p>
-
-              <ul className="text-[10px] font-bold uppercase tracking-widest text-neutral-300 flex flex-col gap-2">
-                {[
-                  "Node.js",
-                  "Express.js",
-                  "PostgreSQL",
-                  "Supabase",
-                  "REST API",
-                  "Authentication",
-                ].map((skill) => (
-                  <li key={skill} className="skill-item">
-                    • {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            ))}
           </div>
         </div>
         {/* Technology Stack */}
