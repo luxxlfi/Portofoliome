@@ -136,3 +136,50 @@ section {
     @apply font-sans;
   }
 }
+/* ---------- Custom cursor (GyroCursor) ---------- */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Area yang tetap memakai kursor native (input teks, dsb). */
+html.custom-cursor input,
+html.custom-cursor textarea,
+html.custom-cursor select,
+html.custom-cursor [data-cursor="native"],
+html.custom-cursor [data-cursor="native"] * {
+  cursor: auto !important;
+}
+
+.gyro-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.gyro-cursor__arrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.gyro-ripple {
+  position: fixed;
+  z-index: 9999;
+  border: 1.5px solid #fff;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform, opacity;
+}

@@ -8,6 +8,7 @@ import Contac from "./components/Contact";
 import "./App.css";
 import Experience from "./components/Experience";
 import LoadingPage from "./components/Loading/LoadingPage";
+import GyroCursor from "./components/Cursor/GyroCursor";
 import { useEffect, useState } from "react";
 
 function App() {
@@ -24,11 +25,17 @@ function App() {
   }, []);
 
   if (loading) {
-    return <LoadingPage />;
+    return (
+      <>
+        <GyroCursor />
+        <LoadingPage />
+      </>
+    );
   }
 
   return (
     <>
+      <GyroCursor />
       <div className="overflow-x-hidden">
         <Navbar />
         <Hero />
