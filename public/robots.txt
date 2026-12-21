@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abyan-luthfi.netlify.app/sitemap.xml
+Sitemap: https://lxfi.my.id/sitemap.xml
